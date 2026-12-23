@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandika Wiyataloka — Buka Kelas Akting | Kota Bekasi</title>
+    <meta name="description" content="Sandika Wiyataloka Pelestari Seni & Budaya Kota Bekasi membuka Kelas Akting untuk usia 7 tahun hingga dewasa. Daftar sekarang!">
+
+    <!-- Google Fonts: Cinzel (Display Sinematik) & Plus Jakarta Sans (Teks Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons untuk Ikon Elegan -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinema: {
+                            bg: '#0B0B0F',
+                            card: '#14141A',
+                            border: 'rgba(212, 175, 55, 0.2)',
+                        },
+                        curtain: {
+                            dark: '#7A1212',
+                            DEFAULT: '#9E1B1B',
+                            light: '#C62828',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            bright: '#F5C542',
+                            dim: '#9E8226',
+                        },
+                        ivory: {
+                            DEFAULT: '#F5F3EE',
+                            muted: '#B8B5AD',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Reset & Base Styles */
+        body {
+            background-color: #0B0B0F;
+            color: #F5F3EE;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Indikator Progress Scroll di Paling Atas */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #9E1B1B, #D4AF37, #F5C542);
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Preloader Tirai Panggung */
+        #curtain-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            pointer-events: none;
+        }
+        .curtain-panel {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, #4A0A0A 0%, #9E1B1B 40%, #630E0E 80%, #3D0707 100%);
+            box-shadow: inset 0 0 80px rgba(0,0,0,0.8);
+            transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+            position: relative;
+        }
+        .curtain-panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0,0,0,0.2) 0px,
+                rgba(255,255,255,0.04) 20px,
+                rgba(0,0,0,0.3) 40px
+            );
+        }
+        .curtain-left { transform: translateX(0); border-right: 2px solid #D4AF37; }
+        .curtain-right { transform: translateX(0); border-left: 2px solid #D4AF37; }
+        
+        .curtain-open .curtain-left { transform: translateX(-100%); }
+        .curtain-open .curtain-right { transform: translateX(100%); }
+        
+        #curtain-title {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.8s ease;
+        }
+        .curtain-open #curtain-title {
+            opacity: 0;
+            transform: scale(1.08);
+        }
+
+        /* Hero Spotlight mengikuti Kursor */
+        #hero-spotlight {
+            background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.14), transparent 65%);
+        }
+
+        /* Efek Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tombol CTA Shimmer & Press */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #D4AF37 0%, #F5C542 50%, #B89327 100%);
+            color: #0B0B0F;
+            transition: transform 0.15s ease, box-shadow 0.3s ease;
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+        .btn-gold:hover::before {
+            left: 140%;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+        }
+        .btn-gold:active, .btn-outline-gold:active {
+            transform: scale(0.97);
+        }
+
+        /* Floating Labels untuk Form */
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label,
+        .input-group textarea:focus ~ label,
+        .input-group textarea:not(:placeholder-shown) ~ label,
+        .input-group select:focus ~ label,
+        .input-group select:valid ~ label {
+            transform: translateY(-24px) scale(0.85);
+            color: #F5C542;
+        }
+
+        /* Pulse Halus FAB WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .fab-pulse {
+            animation: pulse-ring 2.6s infinite;
+        }
+
+        /* Transisi Slide Quiz */
+        .quiz-slide {
+            animation: slideFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Prefers Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            #curtain-preloader, #curtain-title { display: none; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-cinema-bg">
+
+    <!-- Indikator Progress Scroll -->
+    <div id="scroll-progress"></div>
+
+    <!-- Preloader Tirai Panggung Merah (<1.5 detik) -->
+    <div id="curtain-preloader" aria-hidden="true">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+    </div>
+    <div id="curtain-title" aria-hidden="true">
+        <p class="text-gold tracking-[0.35em] text-xs sm:text-sm uppercase mb-2 font-medium">Pelestari Seni & Budaya</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-ivory tracking-wider text-center px-4 drop-shadow-lg">
+            Sandika Wiyataloka
+        </h2>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] bg-cinema-card border border-gold/50 text-ivory px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="ph-fill ph-check-circle text-gold text-xl"></i>
+        <span id="toast-message" class="text-sm font-medium">Alamat berhasil disalin!</span>
+    </div>
+
+    <!-- A. NAVBAR STICKY (Glassmorphism) -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-5 sm:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#beranda" class="flex items-center gap-2.5 group">
+                <!-- GANTI: Pastikan file IMG-20261223-WA0018.jpg berada di folder yang sama dengan index.html -->
+                <img src="IMG-20261223-WA0018.jpg"
+                     alt="Emblem Sandika Wiyataloka"
+                     class="w-10 h-10 rounded-full object-cover border border-gold/60 bg-cinema-card group-hover:border-gold transition-colors">
+                <span class="font-display font-bold text-base sm:text-lg tracking-wider text-ivory group-hover:text-gold transition-colors">
+                    SANDIKA WIYATALOKA
+                </span>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ivory-muted">
+                <a href="#beranda" class="hover:text-gold transition-colors">Beranda</a>
+                <a href="#info" class="hover:text-gold transition-colors">Jadwal & Lokasi</a>
+                <a href="#program" class="hover:text-gold transition-colors">Program Kelas</a>
+                <a href="#galeri" class="hover:text-gold transition-colors">Karya & Galeri</a>
+                <a href="#kuis" class="hover:text-gold transition-colors">Cek Minat</a>
+                <a href="#daftar" class="hover:text-gold transition-colors">Daftar</a>
+            </nav>
+
+            <!-- Tombol Cepat CTA -->
+            <div class="flex items-center gap-3">
+                <a href="#daftar" class="hidden sm:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-full text-sm font-semibold">
+                    <span>Daftar Sekarang</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </a>
+                <!-- Toggle Mobile Menu -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-ivory hover:text-gold border border-white/10">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden mt-3 bg-cinema-card/95 backdrop-blur-xl border border-gold/20 rounded-2xl p-5 shadow-2xl">
+            <nav class="flex flex-col gap-3 text-sm font-medium text-ivory">
+                <a href="#beranda" class="mobile-link py-2 border-b border-white/5 hover:text-gold">Beranda</a>
+                <a href="#info" class="mobile-link py-2 border-b border-white/5 hover:text-gold">Jadwal & Lokasi</a>
+                <a href="#program" class="mobile-link py-2 border-b border-white/5 hover:text-gold">Program Kelas</a>
+                <a href="#galeri" class="mobile-link py-2 border-b border-white/5 hover:text-gold">Karya & Galeri</a>
+                <a href="#kuis" class="mobile-link py-2 border-b border-white/5 hover:text-gold">Cek Minat Akting</a>
+                <a href="#daftar" class="mobile-link mt-2 btn-gold text-center py-2.5 rounded-full font-semibold">Daftar Sekarang</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- B. HERO SECTION (Full Screen) -->
+    <section id="beranda" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16 px-5">
+        <!-- Latar Belakang Paralaks Panggung -->
+        <div id="hero-parallax" class="absolute inset-0 z-0 pointer-events-none">
+            <!-- GANTI: Letakkan poster resmi IMG-20261223-WA0020.jpg di folder yang sama dengan index.html -->
+            <img src="IMG-20261223-WA0020.jpg" 
+                 alt="Poster Resmi Buka Kelas Akting Sandika Wiyataloka" 
+                 class="w-full h-full object-cover opacity-25 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-cinema-bg/75 via-cinema-bg/65 to-cinema-bg"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(158,27,27,0.4),transparent_60%)]"></div>
+        </div>
+
+        <!-- Efek Spotlight Mengikuti Kursor -->
+        <div id="hero-spotlight" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+        <!-- Konten Utama Hero -->
+        <div class="relative z-20 max-w-4xl mx-auto text-center">
+            <!-- Badge Informasi -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-curtain/25 border border-gold/40 text-gold text-xs sm:text-sm font-medium mb-6 reveal active">
+                <i class="ph-fill ph-sparkle"></i>
+                <span>Untuk Usia 7 Tahun – Dewasa</span>
+            </div>
+
+            <!-- Subjudul -->
+            <p class="text-gold font-medium tracking-[0.2em] uppercase text-xs sm:text-sm mb-3 reveal active">
+                Sandika Wiyataloka • Pelestari Seni & Budaya Kota Bekasi
+            </p>
+
+            <!-- Judul Besar -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-ivory leading-tight tracking-wide mb-6 reveal active drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+                Buka Kelas <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-bright to-gold">Akting</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-ivory-muted text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 reveal active">
+                “Dengan ilmu, hidup jadi mudah. Ayo kembangkan bakatmu bersama kami!”
+            </p>
+
+            <!-- Tombol CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
+                <a href="#daftar" class="w-full sm:w-auto btn-gold px-8 py-4 rounded-full font-semibold text-base flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-ticket"></i>
+                    <span>Daftar Kelas Sekarang</span>
+                </a>
+                <a href="#galeri" class="w-full sm:w-auto btn-outline-gold px-8 py-4 rounded-full font-semibold text-base border border-gold/50 text-ivory hover:bg-gold/10 hover:border-gold transition-all flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-film-strip"></i>
+                    <span>Lihat Karya Kami</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Panah Scroll-Down Memantul Pelan -->
+        <a href="#info" aria-label="Scroll ke bawah" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-gold/70 hover:text-gold transition-colors animate-bounce">
+            <i class="ph ph-caret-double-down text-3xl"></i>
+        </a>
+    </section>
+
+    <!-- C. STRIP INFO CEPAT -->
+    <section id="info" class="relative z-20 py-16 px-5 sm:px-8 max-w-7xl mx-auto -mt-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Kartu 1: Jadwal -->
+            <div class="reveal bg-cinema-card border border-white/10 hover:border-gold/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1 shadow-xl">
+                <div class="w-12 h-12 rounded-xl bg-curtain/20 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                    <i class="ph-fill ph-calendar-blank text-2xl"></i>
+                </div>
+                <h3 class="font-display text-lg font-semibold text-ivory mb-2">Jadwal Pelatihan</h3>
+                <p class="text-gold-bright font-medium text-sm mb-1">Setiap Hari Sabtu</p>
+                <p class="text-ivory-muted text-sm">Pukul 13.00 – 16.00 WIB</p>
+            </div>
+
+            <!-- Kartu 2: Lokasi -->
+            <div class="reveal bg-cinema-card border border-white/10 hover:border-gold/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1 shadow-xl" style="transition-delay: 0.1s;">
+                <div class="w-12 h-12 rounded-xl bg-curtain/20 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                    <i class="ph-fill ph-map-pin text-2xl"></i>
+                </div>
+                <h3 class="font-display text-lg font-semibold text-ivory mb-2">Lokasi Latihan</h3>
+                <p class="text-ivory-muted text-sm leading-relaxed mb-4">
+                    Gedung Creative Center, Jl. Sersan Aswan (Depan RS. Bella) – Bekasi
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyAddress()" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold/20 text-gold border border-gold/30 transition-colors">
+                        <i class="ph ph-copy"></i> Salin Alamat
+                    </button>
+                    <a href="https://maps.google.com/?q=Gedung+Creative+Center+Jl.+Sersan+Aswan+Bekasi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-gold/10 hover:bg-gold text-gold hover:text-cinema-bg border border-gold/30 transition-colors">
+                        <i class="ph ph-navigation-arrow"></i> Buka Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kartu 3: Kontak & Pendaftaran -->
+            <div class="reveal bg-cinema-card border border-white/10 hover:border-gold/50 rounded-2xl p-6 transition-all duration-300 group hover:-translate-y-1 shadow-xl" style="transition-delay: 0.2s;">
+                <div class="w-12 h-12 rounded-xl bg-curtain/20 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                    <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                </div>
+                <h3 class="font-display text-lg font-semibold text-ivory mb-2">Informasi & Pendaftaran</h3>
+                <p class="text-ivory-muted text-sm mb-3">Hubungi admin resmi kami melalui WhatsApp untuk konsultasi kelas.</p>
+                <a href="https://wa.me/6289603587707" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gold-bright font-semibold text-base hover:underline">
+                    <span>0896-0358-7707</span>
+                    <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. PROGRAM & KURIKULUM INTERAKTIF -->
+    <section id="program" class="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-2">Kurikulum Terpadu</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mb-4">Program & Materi Kelas</h2>
+            <p class="text-ivory-muted text-sm sm:text-base">Pilih kategori usia untuk melihat pendekatan materi latihan yang dirancang khusus sesuai tahap perkembangan peserta.</p>
+        </div>
+
+        <!-- Toggle Tab Usia -->
+        <div class="flex justify-center mb-10 reveal">
+            <div class="inline-flex bg-cinema-card p-1.5 rounded-full border border-white/10">
+                <button id="tab-anak" onclick="switchProgram('anak')" class="px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all bg-gradient-to-r from-curtain to-curtain-light text-ivory shadow-lg">
+                    Anak & Remaja (7–17 Tahun)
+                </button>
+                <button id="tab-dewasa" onclick="switchProgram('dewasa')" class="px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all text-ivory-muted hover:text-ivory">
+                    Dewasa (18+ Tahun)
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Kartu Materi -->
+        <div id="program-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+            <!-- Diisi otomatis melalui JavaScript agar transisi mulus -->
+        </div>
+    </section>
+
+    <!-- E. MINI KUIS INTERAKTIF "CEK MINAT AKTINGMU" -->
+    <section id="kuis" class="py-20 px-5 sm:px-8 bg-cinema-card/50 border-y border-white/5">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-2">Temukan Potensimu</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mb-3">Cek Minat Aktingmu</h2>
+                <p class="text-ivory-muted text-sm sm:text-base">Jawab 3 pertanyaan singkat ini untuk mengetahui fokus latihan yang paling cocok dengan karaktermu.</p>
+            </div>
+
+            <!-- Container Kuis -->
+            <div class="reveal bg-cinema-card border border-gold/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Progress Bar Kuis -->
+                <div class="w-full h-1.5 bg-white/10 rounded-full mb-8 overflow-hidden">
+                    <div id="quiz-progress" class="h-full bg-gradient-to-r from-curtain to-gold transition-all duration-500" style="width: 33%;"></div>
+                </div>
+
+                <!-- Area Pertanyaan -->
+                <div id="quiz-content">
+                    <!-- Dirender oleh JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. GALERI LATIHAN, KARYA & PRODUKSI -->
+    <section id="galeri" class="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+            <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-2">Dokumentasi & Produksi</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mb-4">Karya & Galeri</h2>
+            <p class="text-ivory-muted text-sm sm:text-base">Jejak karya sinema, pementasan teater, serta suasana hangat latihan rutin komunitas Sandika Wiyataloka.</p>
+        </div>
+
+        <!-- Filter Tab dengan Sliding Underline -->
+        <div class="flex justify-center mb-10 reveal">
+            <div class="relative inline-flex gap-6 sm:gap-10 border-b border-white/10 pb-3" id="gallery-tabs">
+                <button data-filter="semua" class="gallery-tab text-sm sm:text-base font-semibold text-gold transition-colors">Semua</button>
+                <button data-filter="poster" class="gallery-tab text-sm sm:text-base font-semibold text-ivory-muted hover:text-ivory transition-colors">Poster & Karya</button>
+                <button data-filter="latihan" class="gallery-tab text-sm sm:text-base font-semibold text-ivory-muted hover:text-ivory transition-colors">Suasana Latihan</button>
+                <div id="tab-indicator" class="absolute bottom-0 left-0 h-0.5 bg-gold transition-all duration-300 ease-out"></div>
+            </div>
+        </div>
+
+        <!-- Grid Galeri -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-grid">
+            <!-- 1. Poster Resmi: Buka Kelas Akting (IMG-20261223-WA0020.jpg) -->
+            <div class="gallery-item poster reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Poster Resmi: Buka Kelas Akting', 'Sandika Wiyataloka — Pelestari Seni & Budaya Kota Bekasi. Untuk Usia 7 Tahun – Dewasa. Jadwal setiap Sabtu, 13.00 – 16.00 WIB di Gedung Creative Center, Jl. Sersan Aswan (Depan RS. Bella) – Bekasi.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0020.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0020.jpg" 
+                         alt="Poster Resmi Buka Kelas Akting Sandika Wiyataloka" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Poster & Karya</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Buka Kelas Akting</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Usia 7 Tahun – Dewasa • Setiap Sabtu</p>
+                </div>
+            </div>
+
+            <!-- 2. Poster Film: PULANG (IMG-20261223-WA0017.jpg) -->
+            <div class="gallery-item poster reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Poster Film: PULANG', 'Scenario: Edi Djuni • Tema: From Zero To Zero. Kisah seorang wanita yang lupa diri karena harta dan reputasi hingga jatuh ke titik nol dan menyadari arti kembali pulang.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0017.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0017.jpg" 
+                         alt="Poster Film Pulang Sandika Wiyataloka" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Poster & Karya</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">PULANG</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Scenario: Edi Djuni • From Zero To Zero</p>
+                </div>
+            </div>
+
+            <!-- 3. Poster Produksi: Ibu Adalah Cahaya (IMG-20261223-WA0016.jpg) -->
+            <div class="gallery-item poster reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Poster Produksi: Ibu Adalah Cahaya', 'Peringatan Hari Ibu — Tema: Ibu adalah Cahaya, Kekuatan yang tidak terlihat. Naskah: Edi Djuni • Sutradara: Babe Djun.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0016.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0016.jpg" 
+                         alt="Poster Ibu Adalah Cahaya" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Poster & Karya</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Ibu Adalah Cahaya</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Naskah: Edi Djuni • Sutradara: Babe Djun</p>
+                </div>
+            </div>
+
+            <!-- 4. Emblem / Banner Sandika Wiyataloka (IMG-20261223-WA0018.jpg) -->
+            <div class="gallery-item poster reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Emblem & Identitas: Sandika Wiyataloka', 'Pelestari Seni & Budaya Kota Bekasi. Memadukan seni tari tradisional, topeng teater, sinematografi, dan semangat kebudayaan.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0018.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0018.jpg" 
+                         alt="Emblem Sandika Wiyataloka Pelestari Seni dan Budaya Kota Bekasi" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Poster & Karya</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Identitas Komunitas</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Pelestari Seni & Budaya • Kota Bekasi</p>
+                </div>
+            </div>
+
+            <!-- 5. Suasana Latihan & Diskusi Melingkar (IMG-20261223-WA0021.jpg) -->
+            <div class="gallery-item latihan reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Suasana Latihan & Diskusi', 'Sesi latihan dan diskusi melingkar di ruangan lantai keramik bersama pembimbing/pelatih untuk membekali anggota sebelum berakting.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0021.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0021.jpg" 
+                         alt="Suasana Latihan dan Diskusi Melingkar" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Suasana Latihan</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Latihan & Diskusi</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Pembimbingan langsung bersama pelatih</p>
+                </div>
+            </div>
+
+            <!-- 6. Latihan & Diskusi di Ruang Mural Budaya (IMG-20261223-WA0022.jpg) -->
+            <div class="gallery-item latihan reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Latihan & Diskusi di Ruang Mural Budaya', 'Sesi duduk melingkar dan latihan akting/diskusi bersama pembimbing di dalam ruangan dengan mural seni & budaya bertema Kerajaan Tarumanagara.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0022.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0022.jpg" 
+                         alt="Latihan dan Diskusi di Ruang Mural Budaya" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Suasana Latihan</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Ruang Mural Budaya</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Diskusi bersama pembimbing & nuansa budaya</p>
+                </div>
+            </div>
+
+            <!-- 7. Bedah Naskah & Diskusi Duduk (IMG-20261223-WA0015.jpg) -->
+            <div class="gallery-item latihan reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Bedah Naskah & Diskusi Duduk', 'Anggota komunitas membaca naskah, berdiskusi santai, dan mendalami peran di ruang latihan.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0015.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0015.jpg" 
+                         alt="Bedah Naskah dan Diskusi Duduk" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Suasana Latihan</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Bedah Naskah</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Pembacaan naskah & diskusi karakter</p>
+                </div>
+            </div>
+
+            <!-- 8. Karya Seni Budaya Kota Bekasi (IMG-20261223-WA0019.jpg) -->
+            <div class="gallery-item poster latihan reveal group relative rounded-2xl overflow-hidden bg-cinema-card border border-white/10 hover:border-gold/50 cursor-pointer transition-all duration-300"
+                 onclick="openModal('Karya & Pertunjukan Seni Budaya Bekasi', 'Dokumentasi karya/pertunjukan seni budaya dengan latar mural Pemerintah Kota Bekasi sebagai bentuk ekspresi kreatif dan pelestarian budaya.', this.querySelector('img').src)">
+                <div class="aspect-[3/4] overflow-hidden">
+                    <!-- GANTI: Letakkan file IMG-20261223-WA0019.jpg di folder yang sama dengan index.html -->
+                    <img src="IMG-20261223-WA0019.jpg" 
+                         alt="Dokumentasi Karya Seni Budaya Latar Mural Pemerintah Kota Bekasi" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                    <span class="text-gold text-xs font-semibold tracking-wider uppercase mb-1">Karya Budaya</span>
+                    <h3 class="font-display text-lg font-bold text-ivory">Seni Budaya Bekasi</h3>
+                    <p class="text-ivory-muted text-xs mt-1">Dokumentasi karya & pertunjukan budaya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. FORM PENDAFTARAN INTERAKTIF -->
+    <section id="daftar" class="py-20 px-5 sm:px-8 max-w-3xl mx-auto">
+        <div class="reveal bg-cinema-card border border-gold/40 rounded-3xl p-6 sm:p-10 shadow-[0_0_50px_rgba(212,175,55,0.08)]">
+            <div class="text-center mb-8">
+                <p class="text-gold text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-2">Bergabung Bersama Kami</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mb-2">Formulir Pendaftaran</h2>
+                <p class="text-ivory-muted text-sm">Lengkapi data singkat di bawah ini untuk terhubung langsung dengan Admin WhatsApp kami.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="registration-form" class="space-y-6">
+                <!-- Nama Lengkap -->
+                <div class="input-group relative">
+                    <input type="text" id="nama" required placeholder=" "
+                        class="peer w-full bg-cinema-bg border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-ivory outline-none transition-colors">
+                    <label for="nama" class="absolute left-4 top-3.5 text-ivory-muted text-sm pointer-events-none transition-all duration-200 origin-left">
+                        Nama Lengkap
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Kategori Usia -->
+                    <div class="input-group relative">
+                        <select id="usia" required class="peer w-full bg-cinema-bg border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-ivory outline-none transition-colors appearance-none">
+                            <option value="" disabled selected hidden></option>
+                            <option value="7–12 Tahun">7–12 Tahun (Anak)</option>
+                            <option value="13–17 Tahun">13–17 Tahun (Remaja)</option>
+                            <option value="Dewasa (18+ Tahun)">Dewasa (18+ Tahun)</option>
+                        </select>
+                        <label for="usia" class="absolute left-4 top-3.5 text-ivory-muted text-sm pointer-events-none transition-all duration-200 origin-left">
+                            Kategori Usia
+                        </label>
+                        <i class="ph ph-caret-down absolute right-4 top-4 text-ivory-muted pointer-events-none"></i>
+                    </div>
+
+                    <!-- Nomor WhatsApp -->
+                    <div class="input-group relative">
+                        <input type="tel" id="whatsapp" required placeholder=" "
+                            class="peer w-full bg-cinema-bg border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-ivory outline-none transition-colors">
+                        <label for="whatsapp" class="absolute left-4 top-3.5 text-ivory-muted text-sm pointer-events-none transition-all duration-200 origin-left">
+                            Nomor WhatsApp Aktif
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pengalaman Akting -->
+                <div class="input-group relative">
+                    <select id="pengalaman" required class="peer w-full bg-cinema-bg border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-ivory outline-none transition-colors appearance-none">
+                        <option value="" disabled selected hidden></option>
+                        <option value="Pemula (Belum pernah)">Pemula (Belum pernah)</option>
+                        <option value="Pernah Teater / Film">Pernah Teater / Film</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <label for="pengalaman" class="absolute left-4 top-3.5 text-ivory-muted text-sm pointer-events-none transition-all duration-200 origin-left">
+                        Pengalaman Akting
+                    </label>
+                    <i class="ph ph-caret-down absolute right-4 top-4 text-ivory-muted pointer-events-none"></i>
+                </div>
+
+                <!-- Catatan / Minat Khusus -->
+                <div class="input-group relative">
+                    <textarea id="minat" rows="3" placeholder=" "
+                        class="peer w-full bg-cinema-bg border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-ivory outline-none transition-colors resize-none"></textarea>
+                    <label for="minat" class="absolute left-4 top-3.5 text-ivory-muted text-sm pointer-events-none transition-all duration-200 origin-left">
+                        Catatan / Minat Khusus (Opsional)
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full btn-gold py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-paper-plane-tilt"></i>
+                    <span>Kirim Pendaftaran</span>
+                </button>
+            </form>
+
+            <!-- Tampilan Sukses setelah Submit -->
+            <div id="form-success" class="hidden text-center py-8">
+                <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold mb-4">
+                    <i class="ph-bold ph-check text-3xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ivory mb-2">Pendaftaran Siap Dikirim!</h3>
+                <p class="text-ivory-muted text-sm mb-6">Terima kasih telah mendaftar. Klik tombol di bawah untuk langsung mengirimkan data Anda ke WhatsApp Admin Sandika Wiyataloka.</p>
+                <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-7 py-3.5 rounded-full font-semibold transition-colors shadow-lg">
+                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                    <span>Kirim Data ke WhatsApp Admin</span>
+                </a>
+                <button onclick="resetForm()" class="block mx-auto mt-5 text-xs text-ivory-muted hover:text-gold underline">
+                    Ubah atau daftar ulang
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. FOOTER ELEGAN -->
+    <footer class="bg-cinema-card border-t border-white/10 pt-14 pb-8 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+            <div>
+                <div class="flex items-center gap-2.5 mb-4">
+                    <i class="ph-fill ph-mask-happy text-gold text-2xl"></i>
+                    <span class="font-display font-bold text-lg tracking-wider text-ivory">SANDIKA WIYATALOKA</span>
+                </div>
+                <p class="text-ivory-muted text-sm leading-relaxed">
+                    Pelestari Seni & Budaya Kota Bekasi. Ruang belajar, berkarya, dan berekspresi di bidang teater, film, serta seni peran.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-display text-gold font-semibold mb-3 tracking-wide">Jadwal & Lokasi</h4>
+                <p class="text-ivory-muted text-sm mb-2">Setiap Hari Sabtu, Pukul 13.00 – 16.00 WIB</p>
+                <p class="text-ivory-muted text-sm">Gedung Creative Center, Jl. Sersan Aswan (Depan RS. Bella) – Bekasi</p>
+            </div>
+            <div>
+                <h4 class="font-display text-gold font-semibold mb-3 tracking-wide">Hubungi Kami</h4>
+                <div class="flex flex-col gap-2 text-sm text-ivory-muted">
+                    <a href="https://wa.me/6289603587707" target="_blank" rel="noopener noreferrer" class="hover:text-gold flex items-center gap-2 transition-colors">
+                        <i class="ph-fill ph-whatsapp-logo text-green-500 text-lg"></i> 0896-0358-7707
+                    </a>
+                    <a href="https://instagram.com/sandika_wiyataloka_office" target="_blank" rel="noopener noreferrer" class="hover:text-gold flex items-center gap-2 transition-colors">
+                        <i class="ph-fill ph-instagram-logo text-pink-400 text-lg"></i> @sandika_wiyataloka_office
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 pt-6 text-center text-xs text-ivory-muted">
+            &copy; 2026 Sandika Wiyataloka — Pelestari Seni & Budaya Kota Bekasi. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <!-- Floating Action Button (FAB) WhatsApp -->
+    <a href="https://wa.me/6289603587707?text=Halo%20Admin%20Sandika%20Wiyataloka%2C%20saya%20ingin%20bertanya%20tentang%20Kelas%20Akting." 
+       target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-600 hover:bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl fab-pulse transition-transform hover:scale-110">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- Modal / Lightbox Sinematik -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div id="lightbox-content" class="relative max-w-2xl w-full bg-cinema-card border border-gold/40 rounded-2xl overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-300">
+            <button onclick="closeModal()" aria-label="Tutup Modal" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-ivory hover:text-gold flex items-center justify-center border border-white/20">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <img id="modal-img" src="" alt="Detail Karya" class="w-full max-h-[60vh] object-contain bg-black">
+            <div class="p-6">
+                <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-gold mb-2"></h3>
+                <p id="modal-desc" class="text-ivory-muted text-sm leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // 1. Preloader Tirai Panggung (<1.5s)
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.body.classList.add('curtain-open');
+            }, 450);
+            setTimeout(() => {
+                const preloader = document.getElementById('curtain-preloader');
+                const title = document.getElementById('curtain-title');
+                if (preloader) preloader.style.display = 'none';
+                if (title) title.style.display = 'none';
+            }, 1600);
+        });
+
+        // 2. Scroll Progress Bar & Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('scroll-progress').style.width = `${progress}%`;
+
+            const navbar = document.getElementById('navbar');
+            if (scrollTop > 40) {
+                navbar.classList.add('bg-cinema-bg/85', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('bg-cinema-bg/85', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-3');
+                navbar.classList.add('py-4');
+            }
+
+            // Parallax Hero
+            const heroBg = document.getElementById('hero-parallax');
+            if (heroBg && scrollTop < window.innerHeight) {
+                heroBg.style.transform = `translateY(${scrollTop * 0.25}px)`;
+            }
+        });
+
+        // 3. Spotlight Mengikuti Kursor di Hero
+        const heroSection = document.getElementById('beranda');
+        const spotlight = document.getElementById('hero-spotlight');
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            spotlight.style.setProperty('--x', `${x}px`);
+            spotlight.style.setProperty('--y', `${y}px`);
+        });
+
+        // 4. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 5. Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 6. Salin Alamat & Toast
+        function copyAddress() {
+            const alamat = "Gedung Creative Center, Jl. Sersan Aswan (Depan RS. Bella) – Bekasi";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = alamat;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Alamat berhasil disalin!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2600);
+        }
+
+        // 7. Data & Logika Tab Program Kelas
+        const programData = {
+            anak: [
+                { icon: 'ph-microphone-stage', title: 'Olah Vokal & Artikulasi', desc: 'Melatih kejelasan suara, pernapasan, serta kepercayaan diri saat berbicara dan latihan audio/voice.' },
+                { icon: 'ph-smiley-wink', title: 'Ekspresi, Imajinasi & Emosi', desc: 'Mengasah imajinasi kreatif anak melalui permainan peran yang menyenangkan dan ekspresif.' },
+                { icon: 'ph-person-arms-spread', title: 'Olah Tubuh & Teater', desc: 'Membangun koordinasi gerak panggung, bahasa tubuh, dan kekompakan tim di atas panggung.' },
+                { icon: 'ph-video-camera', title: 'Akting di Depan Kamera', desc: 'Pengenalan dasar berakting natural untuk kebutuhan produksi video dan film pendek.' },
+                { icon: 'ph-book-open-text', title: 'Bedah Naskah & Karakter', desc: 'Belajar memahami cerita, sifat tokoh, dan nilai moral dari naskah secara interaktif.' }
+            ],
+            dewasa: [
+                { icon: 'ph-waveform', title: 'Olah Vokal & Voice Acting', desc: 'Penguasaan proyeksi suara, intonasi dramatis, serta teknik perekaman audio/voice over profesional.' },
+                { icon: 'ph-heart', title: 'Ekspresi & Pendalaman Emosi', desc: 'Teknik membangun rasa, empati, dan memori emosi untuk akting yang jujur dan menyentuh.' },
+                { icon: 'ph-users-three', title: 'Olah Tubuh & Akting Panggung', desc: 'Stamina fisik, bloking panggung presisi, dan penguasaan ruang pertunjukan teater.' },
+                { icon: 'ph-film-slate', title: 'Akting Sinematografi / Kamera', desc: 'Teknik mikro-ekspresi, kesinambungan adegan (continuity), dan akting untuk layar lebar.' },
+                { icon: 'ph-scroll', title: 'Bedah Naskah & Analisis', desc: 'Analisis struktur dramatik, subteks dialog, dan pembangunan karakter mendalam bersama sutradara.' }
+            ]
+        };
+
+        function switchProgram(type) {
+            const tabAnak = document.getElementById('tab-anak');
+            const tabDewasa = document.getElementById('tab-dewasa');
+            const grid = document.getElementById('program-grid');
+
+            if (type === 'anak') {
+                tabAnak.className = "px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all bg-gradient-to-r from-curtain to-curtain-light text-ivory shadow-lg";
+                tabDewasa.className = "px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all text-ivory-muted hover:text-ivory";
+            } else {
+                tabDewasa.className = "px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all bg-gradient-to-r from-curtain to-curtain-light text-ivory shadow-lg";
+                tabAnak.className = "px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all text-ivory-muted hover:text-ivory";
+            }
+
+            grid.style.opacity = '0';
+            setTimeout(() => {
+                grid.innerHTML = programData[type].map((item, i) => `
+                    <div class="bg-cinema-card border border-white/10 hover:border-gold/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 group" style="animation: slideFadeIn 0.4s ease forwards ${i * 0.06}s; opacity: 0;">
+                        <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center text-gold mb-4 group-hover:bg-gold group-hover:text-cinema-bg transition-colors">
+                            <i class="ph-fill ${item.icon} text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-semibold text-ivory mb-2">${item.title}</h3>
+                        <p class="text-ivory-muted text-sm leading-relaxed">${item.desc}</p>
+                    </div>
+                `).join('');
+                grid.style.opacity = '1';
+            }, 180);
+        }
+        switchProgram('anak');
+
+        // 8. Mini Kuis Interaktif
+        const quizQuestions = [
+            {
+                q: "Saat menonton sebuah cerita, bagian mana yang paling membuatmu terpukau?",
+                options: [
+                    { text: "Emosi mendalam dan tatapan mata aktornya", type: "Drama & Emosi" },
+                    { text: "Energi panggung, gerak tubuh, dan suasana langsung", type: "Teater & Panggung" },
+                    { text: "Intonasi suara dan penghayatan dialognya", type: "Voice / Audio Acting" }
+                ]
+            },
+            {
+                q: "Aktivitas latihan mana yang paling ingin kamu coba duluan?",
+                options: [
+                    { text: "Beradegan dramatis di depan kamera", type: "Drama & Emosi" },
+                    { text: "Tampil kolaborasi bersama tim di atas panggung", type: "Teater & Panggung" },
+                    { text: "Mengisi suara karakter atau narasi audio", type: "Voice / Audio Acting" }
+                ]
+            },
+            {
+                q: "Apa kekuatan terbesar yang ingin kamu asah?",
+                options: [
+                    { text: "Ekspresi wajah yang natural & menyentuh", type: "Drama & Emosi" },
+                    { text: "Kepercayaan diri & gestur tubuh yang kuat", type: "Teater & Panggung" },
+                    { text: "Artikulasi jelas & karakter vokal yang unik", type: "Voice / Audio Acting" }
+                ]
+            }
+        ];
+        let currentQuiz = 0;
+        let scores = { "Drama & Emosi": 0, "Teater & Panggung": 0, "Voice / Audio Acting": 0 };
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-content');
+            const progress = document.getElementById('quiz-progress');
+
+            if (currentQuiz < quizQuestions.length) {
+                progress.style.width = `${((currentQuiz + 1) / quizQuestions.length) * 100}%`;
+                const q = quizQuestions[currentQuiz];
+                container.innerHTML = `
+                    <div class="quiz-slide">
+                        <p class="text-gold text-xs font-semibold uppercase tracking-widest mb-2">Pertanyaan ${currentQuiz + 1} dari ${quizQuestions.length}</p>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-ivory mb-6">${q.q}</h3>
+                        <div class="space-y-3">
+                            ${q.options.map(opt => `
+                                <button onclick="answerQuiz('${opt.type}')" class="w-full text-left p-4 rounded-xl bg-cinema-bg border border-white/10 hover:border-gold hover:bg-gold/10 text-ivory text-sm sm:text-base transition-all flex items-center justify-between group">
+                                    <span>${opt.text}</span>
+                                    <i class="ph-bold ph-arrow-right text-gold opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                progress.style.width = '100%';
+                const winner = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+                container.innerHTML = `
+                    <div class="quiz-slide text-center py-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold mb-4">
+                            <i class="ph-fill ph-sparkle text-3xl"></i>
+                        </div>
+                        <p class="text-gold text-xs font-semibold uppercase tracking-widest mb-1">Hasil Rekomendasi</p>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory mb-3">Kamu cocok di ${winner}!</h3>
+                        <p class="text-ivory-muted text-sm max-w-md mx-auto mb-6">Kami merekomendasikanmu memulai dengan fokus latihan ${winner} bersama mentor Sandika Wiyataloka.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-3">
+                            <button onclick="applyQuizResult('${winner}')" class="btn-gold px-6 py-3 rounded-full font-semibold text-sm">
+                                Daftar dengan Minat Ini
+                            </button>
+                            <button onclick="restartQuiz()" class="px-6 py-3 rounded-full font-semibold text-sm border border-white/20 text-ivory hover:border-gold transition-colors">
+                                Ulangi Kuis
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        function answerQuiz(type) {
+            scores[type]++;
+            currentQuiz++;
+            renderQuiz();
+        }
+        function restartQuiz() {
+            currentQuiz = 0;
+            scores = { "Drama & Emosi": 0, "Teater & Panggung": 0, "Voice / Audio Acting": 0 };
+            renderQuiz();
+        }
+        function applyQuizResult(result) {
+            document.getElementById('minat').value = `Rekomendasi Kuis: Fokus ${result}`;
+            document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Minat "${result}" otomatis terisi di form!`);
+        }
+        renderQuiz();
+
+        // 9. Filter Galeri dengan Sliding Underline
+        const tabs = document.querySelectorAll('.gallery-tab');
+        const indicator = document.getElementById('tab-indicator');
+        function updateIndicator(el) {
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.left = `${el.offsetLeft}px`;
+        }
+        window.addEventListener('load', () => {
+            const activeTab = document.querySelector('.gallery-tab[data-filter="semua"]');
+            if (activeTab) updateIndicator(activeTab);
+        });
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.replace('text-gold', 'text-ivory-muted'));
+                tab.classList.replace('text-ivory-muted', 'text-gold');
+                updateIndicator(tab);
+
+                const filter = tab.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'semua' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 10. Modal Lightbox
+        const modal = document.getElementById('lightbox-modal');
+        const modalContent = document.getElementById('lightbox-content');
+        function openModal(title, desc, imgSrc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = imgSrc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // 11. Form Pendaftaran & Integrasi WhatsApp
+        const form = document.getElementById('registration-form');
+        const formSuccess = document.getElementById('form-success');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const usia = document.getElementById('usia').value;
+            const wa = document.getElementById('whatsapp').value.trim();
+            const pengalaman = document.getElementById('pengalaman').value;
+            const minat = document.getElementById('minat').value.trim() || '-';
+
+            const text = `Halo Admin Sandika Wiyataloka,%0ASaya ingin mendaftar *Kelas Akting*:%0A%0A• *Nama Lengkap:* ${encodeURIComponent(nama)}%0A• *Kategori Usia:* ${encodeURIComponent(usia)}%0A• *No. WhatsApp:* ${encodeURIComponent(wa)}%0A• *Pengalaman:* ${encodeURIComponent(pengalaman)}%0A• *Catatan / Minat:* ${encodeURIComponent(minat)}%0A%0ATerima kasih!`;
+            document.getElementById('wa-direct-link').href = `https://wa.me/6289603587707?text=${text}`;
+
+            form.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+        });
+        function resetForm() {
+            form.reset();
+            form.classList.remove('hidden');
+            formSuccess.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
